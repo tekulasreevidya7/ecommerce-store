@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1F1B16;
+  --color-paper: #FAF6EF;
+  --color-sand: #F0E9DC;
+
+  --color-rust-50: #FBF1EC;
+  --color-rust-100: #F3DDCF;
+  --color-rust-400: #C77A4E;
+  --color-rust-500: #B35E33;
+  --color-rust-600: #984A26;
+  --color-rust-700: #7A3A1D;
+
+  --color-moss: #586647;
+
+  --font-display: "Fraunces", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-rust-400 text-paper;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #B35E33;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
